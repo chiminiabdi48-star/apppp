@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الشراء - نيكسس ستور</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/styles.css">
+    <link rel="stylesheet" href="/static/css/checkout.css">
+</head>
+<body>
+    <div class="checkout-page">
+        <!-- Header -->
+        <header class="checkout-header">
+            <div class="checkout-header-content">
+                <a href="/" class="logo">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="6" y="11" width="12" height="8" rx="1"/>
+                            <path d="M9 11V8a3 3 0 0 1 6 0v3"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">نيكسس<span class="logo-accent">ستور</span></span>
+                </a>
+                <div class="checkout-steps">
+                    <div class="step active" data-step="1">
+                        <span class="step-num">1</span>
+                        <span class="step-text">السلة</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="2">
+                        <span class="step-num">2</span>
+                        <span class="step-text">البيانات</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="3">
+                        <span class="step-num">3</span>
+                        <span class="step-text">الدفع</span>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step" data-step="4">
+                        <span class="step-num">4</span>
+                        <span class="step-text">تأكيد</span>
+                    </div>
+                </div>
+                <a href="/" class="back-to-store">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                    العودة للمتجر
+                </a>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="checkout-main">
+            <!-- Step 1: Cart Review -->
+            <section class="checkout-step" id="step1">
+                <div class="checkout-content">
+                    <div class="checkout-items">
+                        <h2>مراجعة السلة</h2>
+                        <div id="cartItems" class="cart-items-list">
+                            <!-- Cart items will be loaded here -->
+                        </div>
+                    </div>
+                    <div class="checkout-summary">
+                        <h3>ملخص الطلب</h3>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>المجموع الفرعي</span>
+                                <span id="subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>الشحن</span>
+                                <span id="shipping">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>الضريبة (8%)</span>
+                                <span id="tax">$0.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span>الإجمالي</span>
+                                <span id="total">$0.00</span>
+                            </div>
+                        </div>
+                        <button class="btn-primary btn-next" onclick="nextStep(2)">
+                            متابعة للبيانات
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m9 18 6-6-6-6"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 2: Customer Info -->
+            <section class="checkout-step hidden" id="step2">
+                <div class="checkout-content">
+                    <div class="checkout-form-section">
+                        <h2>بيانات العميل</h2>
+                        <form id="customerForm" class="customer-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerName">الاسم الكامل *</label>
+                                    <input type="text" id="customerName" required placeholder="أدخل اسمك الكامل">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerEmail">البريد الإلكتروني *</label>
+                                    <input type="email" id="customerEmail" required placeholder="example@email.com">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="customerPhone">رقم الهاتف *</label>
+                                    <input type="tel" id="customerPhone" required placeholder="+966 5XX XXX XXXX">
+                                </div>
+                                <div class="form-group">
+                                    <label for="customerCity">المدينة *</label>
+                                    <select id="customerCity" required>
+                                        <option value="">اختر المدينة</option>
+                                        <option value="الرياض">الرياض</option>
+                                        <option value="جدة">جدة</option>
+                                        <option value="مكة">مكة المكرمة</option>
+                                        <option value="المدينة">المدينة المنورة</option>
+                                        <option value="الدمام">الدمام</option>
+                                        <option value="الخبر">الخبر</option>
+                                        <option value="أخرى">أخرى</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerAddress">العنوان التفصيلي *</label>
+                                <textarea id="customerAddress" required placeholder="الحي، الشارع، رقم المبنى..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerNotes">ملاحظات إضافية</label>
+                                <textarea id="customerNotes" placeholder="أي تعليمات خاصة للتوصيل..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="checkout-summary">
+                        <h3>ملخص الطلب</h3>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>المجموع الفرعي</span>
+                                <span id="subtotal2">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>الشحن</span>
+                                <span id="shipping2">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>الضريبة (8%)</span>
+                                <span id="tax2">$0.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span>الإجمالي</span>
+                                <span id="total2">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn-secondary" onclick="prevStep(1)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                                رجوع
+                            </button>
+                            <button class="btn-primary btn-next" onclick="validateAndNext(3)">
+                                متابعة للدفع
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 3: Payment -->
+            <section class="checkout-step hidden" id="step3">
+                <div class="checkout-content">
+                    <div class="checkout-form-section">
+                        <h2>طريقة الدفع</h2>
+                        <div class="payment-methods">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cash_on_delivery" checked>
+                                <div class="payment-card">
+                                    <div class="payment-icon cash">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect width="20" height="14" x="2" y="5" rx="2"/>
+                                            <circle cx="12" cy="12" r="3"/>
+                                            <path d="M2 10h2"/>
+                                            <path d="M20 10h2"/>
+                                        </svg>
+                                    </div>
+                                    <div class="payment-info">
+                                        <h4>الدفع عند الاستلام</h4>
+                                        <p>ادفع نقداً عند استلام طلبك</p>
+                                    </div>
+                                    <div class="payment-check"></div>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="bank_transfer">
+                                <div class="payment-card">
+                                    <div class="payment-icon bank">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M3 21h18"/>
+                                            <path d="M3 7v1a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7"/>
+                                            <path d="M21 7L12 2 3 7"/>
+                                            <path d="M6 12v6"/>
+                                            <path d="M10 12v6"/>
+                                            <path d="M14 12v6"/>
+                                            <path d="M18 12v6"/>
+                                        </svg>
+                                    </div>
+                                    <div class="payment-info">
+                                        <h4>تحويل بنكي</h4>
+                                        <p>حوّل المبلغ لحسابنا البنكي</p>
+                                    </div>
+                                    <div class="payment-check"></div>
+                                </div>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="credit_card">
+                                <div class="payment-card">
+                                    <div class="payment-icon card">
+                                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect width="20" height="14" x="2" y="5" rx="2"/>
+                                            <line x1="2" x2="22" y1="10" y2="10"/>
+                                        </svg>
+                                    </div>
+                                    <div class="payment-info">
+                                        <h4>بطاقة ائتمان</h4>
+                                        <p>Visa, Mastercard, مدى</p>
+                                    </div>
+                                    <div class="payment-check"></div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <!-- Credit Card Form (Hidden by default) -->
+                        <div id="creditCardForm" class="credit-card-form hidden">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>رقم البطاقة</label>
+                                    <input type="text" placeholder="XXXX XXXX XXXX XXXX" maxlength="19">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>تاريخ الانتهاء</label>
+                                    <input type="text" placeholder="MM/YY" maxlength="5">
+                                </div>
+                                <div class="form-group">
+                                    <label>CVV</label>
+                                    <input type="text" placeholder="XXX" maxlength="4">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>اسم حامل البطاقة</label>
+                                <input type="text" placeholder="كما هو مكتوب على البطاقة">
+                            </div>
+                        </div>
+
+                        <!-- Bank Transfer Info (Hidden by default) -->
+                        <div id="bankInfo" class="bank-info hidden">
+                            <div class="bank-details">
+                                <h4>معلومات الحساب البنكي</h4>
+                                <p><strong>البنك:</strong> البنك الأهلي السعودي</p>
+                                <p><strong>اسم الحساب:</strong> نيكسس ستور</p>
+                                <p><strong>رقم الحساب:</strong> SA12 3456 7890 1234 5678 9012</p>
+                                <p class="note">* أرسل إيصال التحويل عبر الواتساب للرقم: +966 55 123 4567</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="checkout-summary">
+                        <h3>ملخص الطلب</h3>
+                        <div class="summary-details">
+                            <div class="summary-row">
+                                <span>المجموع الفرعي</span>
+                                <span id="subtotal3">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>الشحن</span>
+                                <span id="shipping3">$0.00</span>
+                            </div>
+                            <div class="summary-row">
+                                <span>الضريبة (8%)</span>
+                                <span id="tax3">$0.00</span>
+                            </div>
+                            <div class="summary-divider"></div>
+                            <div class="summary-row total">
+                                <span>الإجمالي</span>
+                                <span id="total3">$0.00</span>
+                            </div>
+                        </div>
+                        <div class="btn-group">
+                            <button class="btn-secondary" onclick="prevStep(2)">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m15 18-6-6 6-6"/>
+                                </svg>
+                                رجوع
+                            </button>
+                            <button class="btn-primary btn-next" onclick="submitOrder()">
+                                تأكيد الطلب
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 6 9 17l-5-5"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Confirmation -->
+            <section class="checkout-step hidden" id="step4">
+                <div class="confirmation-content">
+                    <div class="success-icon">
+                        <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h2>تم تأكيد طلبك بنجاح!</h2>
+                    <p class="order-number">رقم الطلب: <strong id="orderNumber">---</strong></p>
+                    <p class="confirmation-text">شكراً لك على طلبك. سيتم التواصل معك قريباً لتأكيد التفاصيل.</p>
+                    
+                    <div class="order-summary-final">
+                        <h3>تفاصيل الطلب</h3>
+                        <div id="orderDetails"></div>
+                    </div>
+                    
+                    <div class="confirmation-actions">
+                        <a href="/" class="btn-primary">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            </svg>
+                            العودة للمتجر
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/checkout.js"></script>
+</body>
+</html>
