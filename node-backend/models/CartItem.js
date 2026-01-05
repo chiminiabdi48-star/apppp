@@ -5,6 +5,7 @@ const cartItemSchema = new mongoose.Schema({
         type: String,
         required: true
     },
+    
     product_id: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Product',
